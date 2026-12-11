@@ -156,6 +156,10 @@ $('#b-reglages').onclick = async () => {
 // ------------------------------------------------------------------ site en ligne : hors ligne + synchro
 if (stock.AUTONOME) {
   if (synchro.lireAppairage()) toast('iPad appairé avec le PC ✓ — synchronisation…', 4000);
+  // QR scanné alors que le site était déjà ouvert : seule l'ancre change, la page ne se recharge pas
+  window.addEventListener('hashchange', () => {
+    if (synchro.lireAppairage()) { toast('iPad appairé avec le PC ✓ — synchronisation…', 4000); synchro.synchroniser(); }
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   const pastille = el('button', { className: 'btn synchro', title: 'Synchroniser maintenant' });
   $('#biblio .barre .espace').after(pastille);
