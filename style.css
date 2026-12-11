@@ -130,3 +130,16 @@ input, select, textarea { font: inherit; color: var(--txt); -webkit-user-select:
 
 /* pastille de synchro (site en ligne) */
 .btn.synchro { font-size: 12.5px; color: var(--mut); padding: 8px 12px; border-radius: 99px; }
+
+/* icônes dans les boutons de la bibliothèque */
+.btn.ic { display: inline-flex; align-items: center; gap: 8px; }
+.btn.ic .ico, .btn.icone .ico { width: 19px; height: 19px; }
+.carte .menu { display: flex; align-items: center; justify-content: center; }
+.carte .menu .ico { width: 18px; height: 18px; }
+.carte .genre { display: flex; align-items: center; gap: 5px; }
+.carte .genre .ico { width: 14px; height: 14px; }
+.vue-badge .ico.mini { width: 15px; height: 15px; display: inline-block; vertical-align: -3px; }
+/* barre du mode tablette : opaque (l'aperçu du PC peut être blanc) */
+#t-barre.verre { background: #1b1c21; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 14px 40px -10px rgba(0,0,0,.55); }
+#t-barre.verre::before { display: none; }
+@media (max-width: 900px) { #b-tablette span { display: none; } }

@@ -52,7 +52,7 @@ export function dessinerMorceaux(ctx, t, R, de, a, fin) {
     if (last) { x1 = p[i * 3]; y1 = p[i * 3 + 1]; }
     else { x1 = mx(i); y1 = my(i); }
     const pr = p[i * 3 + 2];
-    ctx.lineWidth = largeur(t, pr) * R * (o.effile && n > EFFILE * 2 ? effile(i, n, fin) : 1);
+    ctx.lineWidth = largeur(t, pr) * R * (o.effile && !t.f && n > EFFILE * 2 ? effile(i, n, fin) : 1);
     ctx.globalAlpha = o.grain ? 0.2 + 0.7 * pr : 1;
     ctx.beginPath();
     ctx.moveTo(x0 * R, y0 * R);

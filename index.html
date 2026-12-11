@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="verre.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editeur.css">
 <title>Ardoise</title>
 </head>
 <body>
@@ -27,10 +28,10 @@
   <header class="barre verre">
     <div class="logo"><svg><use href="#i-logo"/></svg>ARDOISE</div>
     <div class="espace"></div>
-    <button id="b-nouv-notes" class="btn primaire">＋ Notes</button>
-    <button id="b-nouv-dessin" class="btn primaire">＋ Dessin</button>
-    <button id="b-tablette" class="btn accent">Tablette PC</button>
-    <button id="b-reglages" class="btn icone" title="Réglages">⚙︎</button>
+    <button id="b-nouv-notes" class="btn primaire ic"><i data-ico="notes"></i>Notes</button>
+    <button id="b-nouv-dessin" class="btn primaire ic"><i data-ico="dessin"></i>Dessin</button>
+    <button id="b-tablette" class="btn accent ic"><i data-ico="tablette"></i><span>Tablette PC</span></button>
+    <button id="b-reglages" class="btn icone" title="Réglages"><i data-ico="reglages"></i></button>
   </header>
   <div class="entete"><h1 id="b-titre">Mes carnets</h1><div class="date" id="b-date"></div></div>
   <div class="filtres">
@@ -41,72 +42,120 @@
 
 <!-- ============================== ÉDITEUR ============================== -->
 <section id="editeur" class="ecran cache">
-  <header class="barre outils verre">
-    <button id="e-retour" class="btn icone" title="Bibliothèque">‹</button>
-    <span id="e-titre" class="titre"></span>
-    <span id="e-etat" class="etat"></span>
-    <div class="espace"></div>
-    <div id="e-outils" class="groupe"></div>
-    <button id="e-couleur" class="pastille" title="Couleur"></button>
-    <button id="e-taille" class="btn icone" title="Taille et opacité"><span id="e-taille-pt" class="pt"></span></button>
-    <div class="sep"></div>
-    <button id="e-annuler" class="btn icone" title="Annuler (tap 2 doigts)">↶</button>
-    <button id="e-refaire" class="btn icone" title="Refaire (tap 3 doigts)">↷</button>
-    <div class="sep"></div>
-    <button id="e-calques" class="btn icone" title="Calques">▤</button>
-    <button id="e-plus" class="btn icone" title="Plus">⋯</button>
+  <div id="scene"><div id="page"></div><div id="e-lasso" class="cache"></div></div>
+
+  <!-- barre du haut : opaque, lisible sur une page blanche -->
+  <header id="e-barre" class="eb">
+    <div class="eb-groupe">
+      <button id="e-retour" class="eb-btn texte" title="Galerie"><i data-ico="galerie"></i><span>Galerie</span></button>
+      <button id="e-actions" class="eb-btn" title="Actions" data-panneau="pan-actions"><i data-ico="actions"></i></button>
+      <button id="e-outil-lasso" class="eb-btn" title="Sélection (lasso)"><i data-ico="lasso"></i></button>
+      <div class="eb-titre"><span id="e-titre"></span><span id="e-etat" class="eb-etat"></span></div>
+    </div>
+    <div class="eb-groupe">
+      <div id="e-rapides" class="eb-rapides" title="Derniers outils"></div>
+      <div class="eb-sep"></div>
+      <button id="e-pinceaux" class="eb-btn" title="Pinceaux" data-panneau="pan-pinceaux"><i data-ico="pinceau"></i></button>
+      <button id="e-gomme" class="eb-btn" title="Gomme (toucher à nouveau : réglages)"><i data-ico="gomme"></i></button>
+      <button id="e-calques" class="eb-btn" title="Calques" data-panneau="pan-calques"><i data-ico="calques"></i></button>
+      <button id="e-couleur" class="eb-couleur" title="Couleur — glisser sur la toile pour remplir" data-panneau="pan-couleur"></button>
+    </div>
   </header>
-  <div id="scene">
-    <div id="page"></div>
-  </div>
-  <footer id="e-pages" class="pages verre">
-    <button id="p-prec" class="btn icone">‹</button>
+
+  <!-- barre latérale : taille, pipette, opacité, annuler / refaire -->
+  <aside id="e-cote" class="ec">
+    <div id="g-taille" class="ec-glissiere" title="Taille"><div class="ec-rempli"></div><div class="ec-poignee"></div></div>
+    <button id="e-modif" class="ec-carre" title="Pipette : toucher, ou maintenir et toucher la toile"><i data-ico="pipette"></i></button>
+    <div id="g-opac" class="ec-glissiere" title="Opacité"><div class="ec-rempli"></div><div class="ec-poignee"></div></div>
+    <button id="e-annuler" class="ec-btn" title="Annuler (tap à 2 doigts)"><i data-ico="annuler"></i></button>
+    <button id="e-refaire" class="ec-btn" title="Rétablir (tap à 3 doigts)"><i data-ico="refaire"></i></button>
+  </aside>
+  <div id="e-bulle" class="bulle cache"><div class="bulle-pt"></div><span></span></div>
+  <button id="e-vue" class="vue-badge cache" title="Recentrer"></button>
+  <div id="e-loupe" class="loupe cache"></div>
+  <div id="e-goutte" class="goutte cache"></div>
+
+  <footer id="e-pages" class="ep">
+    <button id="p-prec" class="ep-btn" title="Page précédente"><i data-ico="retour"></i></button>
     <span id="p-num"></span>
-    <button id="p-suiv" class="btn icone">›</button>
-    <button id="p-ajout" class="btn">＋ page</button>
+    <button id="p-suiv" class="ep-btn suiv" title="Page suivante"><i data-ico="retour"></i></button>
+    <button id="p-ajout" class="ep-btn" title="Ajouter une page"><i data-ico="pagePlus"></i></button>
   </footer>
 
-  <!-- popovers -->
-  <div id="pop-couleur" class="pop verre cache">
-    <div id="nuancier" class="nuancier"></div>
-    <div class="ligne"><label>Autre</label><input id="c-perso" type="color"></div>
-    <div class="ligne"><label>Récentes</label><div id="recentes" class="nuancier petit"></div></div>
+  <div id="lasso-barre" class="lb cache">
+    <span id="lasso-n"></span>
+    <button data-l="couleur" class="lb-btn"><i data-ico="couleur"></i>Recolorer</button>
+    <button data-l="dupliquer" class="lb-btn"><i data-ico="dupliquer"></i>Dupliquer</button>
+    <button data-l="supprimer" class="lb-btn danger"><i data-ico="corbeille"></i>Supprimer</button>
+    <button data-l="ok" class="lb-btn fort"><i data-ico="ok"></i>Terminer</button>
   </div>
-  <div id="pop-taille" class="pop verre cache">
-    <div class="ligne"><label>Taille</label><input id="t-taille" type="range" min="1" max="120" step="0.5"><span id="t-taille-v"></span></div>
-    <div class="ligne"><label>Opacité</label><input id="t-opac" type="range" min="5" max="100"><span id="t-opac-v"></span></div>
-    <div class="ligne"><label>Lissage</label><input id="t-lisse" type="range" min="0" max="90"><span id="t-lisse-v"></span></div>
-  </div>
-  <div id="pop-calques" class="pop droite verre cache">
-    <div class="ligne"><b>Calques</b><div class="espace"></div>
-      <button id="c-ajout" class="btn petit">＋</button>
-      <button id="c-haut" class="btn petit">▲</button>
-      <button id="c-bas" class="btn petit">▼</button>
-      <button id="c-suppr" class="btn petit danger">🗑</button>
+
+  <!-- panneaux -->
+  <div id="pan-pinceaux" class="panneau cache" style="width:440px">
+    <div class="pn-tete"><b>Pinceaux</b></div>
+    <div class="pb">
+      <nav id="pb-cats" class="pb-cats"></nav>
+      <div id="pb-liste" class="pb-liste"></div>
     </div>
-    <div id="c-liste"></div>
-    <div class="ligne"><label>Opacité</label><input id="c-opac" type="range" min="0" max="100"></div>
-    <div class="ligne"><label>Fusion</label><select id="c-fusion"></select></div>
-    <div class="ligne"><label for="c-verrou">Verrouiller la transparence</label><input id="c-verrou" type="checkbox"></div>
-  </div>
-  <div id="pop-plus" class="pop droite verre cache">
-    <button data-act="renommer" class="btn large">Renommer / classeur…</button>
-    <div class="ligne papier"><label>Papier</label>
-      <select id="m-papier">
-        <option value="seyes">Seyès (grands carreaux)</option>
-        <option value="carreaux">Petits carreaux 5 mm</option>
-        <option value="lignes">Lignes</option>
-        <option value="points">Points</option>
-        <option value="blanc">Blanc</option>
-      </select>
+    <div class="pn-pied">
+      <label class="pn-ligne"><i data-ico="lissage"></i><span>Stabilisation</span><input id="t-lisse" type="range" min="0" max="90"><em id="t-lisse-v"></em></label>
     </div>
-    <div class="ligne fondc"><label>Fond</label><input id="m-fond" type="color"></div>
-    <label class="ligne"><input id="m-doigt" type="checkbox"> Dessiner au doigt</label>
-    <button data-act="ajuster" class="btn large">Recentrer la vue</button>
-    <button data-act="export" class="btn large">Exporter vers le PC (PNG + PDF)</button>
-    <button data-act="telecharger" class="btn large">Enregistrer l'image sur l'iPad</button>
-    <button data-act="suppr-page" class="btn large danger">Supprimer cette page</button>
-    <button data-act="effacer" class="btn large danger">Effacer le calque</button>
+  </div>
+
+  <div id="pan-gomme" class="panneau cache" style="width:300px">
+    <div class="pn-tete"><b>Gomme</b></div>
+    <div class="seg" id="gomme-mode">
+      <button data-v="pixels">Pixels</button><button data-v="traits">Traits entiers</button>
+    </div>
+    <p class="pn-aide">« Traits entiers » enlève chaque trait touché d'un coup : pratique pour corriger des notes.</p>
+  </div>
+
+  <div id="pan-couleur" class="panneau cache" style="width:330px">
+    <div class="pn-tete"><b>Couleur</b></div>
+    <div id="pc-selecteur"></div>
+    <div class="pn-sous">Récentes</div>
+    <div id="recentes" class="nuancier"></div>
+  </div>
+
+  <div id="pan-calques" class="panneau cache" style="width:340px">
+    <div class="pn-tete"><b>Calques</b><div class="espace"></div>
+      <button id="c-ajout" class="pn-ico" title="Nouveau calque"><i data-ico="plus"></i></button></div>
+    <div id="c-liste" class="cl"></div>
+    <div id="c-fond" class="cl-fond"></div>
+  </div>
+
+  <div id="pan-actions" class="panneau cache" style="width:360px">
+    <div class="pn-tete"><b>Actions</b></div>
+    <div class="seg" id="act-onglets">
+      <button data-v="doc">Document</button><button data-v="exporter">Partager</button><button data-v="prefs">Préférences</button>
+    </div>
+    <div class="act" data-o="doc">
+      <button data-act="renommer" class="act-l"><i data-ico="renommer"></i>Renommer / classeur…</button>
+      <label class="act-l papier"><i data-ico="grille"></i>Papier
+        <select id="m-papier">
+          <option value="seyes">Seyès</option><option value="carreaux">Petits carreaux</option>
+          <option value="lignes">Lignes</option><option value="points">Points</option><option value="blanc">Blanc</option>
+        </select></label>
+      <label class="act-l"><i data-ico="couleur"></i>Couleur du fond<input id="m-fond" type="color"></label>
+      <button data-act="ajuster" class="act-l"><i data-ico="recentrer"></i>Recentrer la vue</button>
+      <button data-act="redresser" class="act-l"><i data-ico="rotation"></i>Remettre la page droite</button>
+      <button data-act="ajout-page" class="act-l"><i data-ico="pagePlus"></i><span class="lib-page">Ajouter une page</span></button>
+      <button data-act="suppr-page" class="act-l danger"><i data-ico="corbeille"></i><span class="lib-page-s">Supprimer cette page</span></button>
+    </div>
+    <div class="act cache" data-o="exporter">
+      <button data-act="pdf" class="act-l"><i data-ico="pdf"></i>Exporter en PDF</button>
+      <button data-act="telecharger" class="act-l"><i data-ico="image"></i>Image PNG de cette page</button>
+      <button data-act="export" class="act-l pc-seul"><i data-ico="tablette"></i>Envoyer sur le PC (PNG + PDF)</button>
+    </div>
+    <div class="act cache" data-o="prefs">
+      <label class="act-l"><i data-ico="doigt"></i>Dessiner au doigt<input id="m-doigt" type="checkbox" class="bascule"></label>
+      <label class="act-l"><i data-ico="rotation"></i>Rotation à deux doigts<input id="m-rotation" type="checkbox" class="bascule"></label>
+      <label class="act-l"><i data-ico="forme"></i>Formes parfaites (maintenir)<input id="m-formes" type="checkbox" class="bascule"></label>
+      <label class="act-l"><i data-ico="retour"></i>Barre latérale à droite<input id="m-droite" type="checkbox" class="bascule"></label>
+      <div class="act-l col"><span><i data-ico="stylo"></i>Pression du Pencil</span>
+        <input id="m-courbe" type="range" min="0.4" max="2.5" step="0.05"><small>À gauche : épais même en appuyant peu. À droite : il faut appuyer fort.</small></div>
+      <p class="pn-aide">Gestes : 2 doigts = déplacer, zoomer, tourner · tap 2 doigts = annuler · tap 3 doigts = rétablir · tap 4 doigts = plein écran · maintenir le doigt = pipette · pincer vite = page entière · finir un trait en restant immobile = ligne ou forme parfaite.</p>
+    </div>
   </div>
 </section>
 

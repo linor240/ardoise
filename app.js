@@ -1,6 +1,7 @@
 // Bibliothèque : liste des carnets et dessins, création, réglages.
 import { $, el, cle, toast, modale, reglages, sauverReglages, montrer, RACCOURCIS_DEFAUT } from './commun.js';
-import { ouvrir, nouvellePage } from './editeur.js';
+import { ouvrir, nouvellePage, poserIcones } from './editeur.js';
+import { ico } from './icones.js';
 import { ouvrirTablette } from './tablette.js';
 import * as stock from './stockage.js';
 import * as synchro from './synchro.js';
@@ -50,9 +51,9 @@ function carte(d) {
   const v = el('div', { className: 'vignette' + (d.w > d.h ? ' paysage' : '') });
   stock.miniature(d).then(u => { if (u) v.style.backgroundImage = `url("${u}")`; });
   const date = new Date(d.modifie * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const menu = el('button', { className: 'menu', textContent: '⋯' });
+  const menu = el('button', { className: 'menu', title: 'Renommer, classer, supprimer', innerHTML: ico('actions') });
   const c = el('div', { className: 'carte verre' }, v,
-    el('span', { className: 'genre', textContent: d.genre === 'notes' ? `📓 ${d.pages} p.` : '🎨' }), menu,
+    el('span', { className: 'genre', innerHTML: d.genre === 'notes' ? `${ico('notes')}${d.pages} p.` : ico('dessin') }), menu,
     el('div', { className: 'infos' }, el('div', { className: 'nom', textContent: d.titre }), el('div', { className: 'date', textContent: date })));
   c.onclick = () => ouvrirDoc(d);
   menu.onclick = async e => {
@@ -114,7 +115,7 @@ function retour() {
 
 // Sur le PC (fenêtre de l'appli) : pas de mode tablette, retour à l'accueil PC à la place.
 const SUR_PC = ['127.0.0.1', 'localhost'].includes(location.hostname);
-if (SUR_PC) { $('#b-tablette').textContent = '‹ Accueil PC'; $('#b-tablette').className = 'btn'; }
+if (SUR_PC) { $('#b-tablette').innerHTML = ico('retour') + 'Accueil PC'; $('#b-tablette').className = 'btn ic'; }
 $('#b-date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 $('#b-nouv-notes').onclick = () => creer('notes');
 $('#b-nouv-dessin').onclick = () => creer('dessin');
@@ -173,7 +174,7 @@ if (stock.AUTONOME) {
   });
   window.addEventListener('ardoise-recu', () => { if (!$('#biblio').classList.contains('cache')) charger(); });
   synchro.demarrer();
-  document.querySelector('[data-act=export]').textContent = 'Exporter en PDF (partager)';
 }
 
+poserIcones(document);
 charger();

@@ -1,8 +1,8 @@
 // Service worker : garde l'appli dans l'iPad pour qu'elle s'ouvre sans connexion.
 // Changer VERSION à chaque mise en ligne : l'iPad télécharge alors la nouvelle version en arrière-plan.
-const VERSION = 'ardoise-v2';
+const VERSION = 'ardoise-v3';
 const FICHIERS = ['./', 'index.html', 'style.css', 'verre.css', 'app.js', 'commun.js', 'editeur.js', 'moteur.js',
-  'tablette.js', 'stockage.js', 'synchro.js', 'pdf.js', 'pinceaux.js', 'manifest.json', 'icone.png', 'icone-ios.png'];
+  'tablette.js', 'icones.js', 'couleur.js', 'formes.js', 'editeur.css', 'stockage.js', 'synchro.js', 'pdf.js', 'pinceaux.js', 'manifest.json', 'icone.png', 'icone-ios.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
