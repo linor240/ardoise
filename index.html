@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ardoise">
+<meta name="theme-color" content="#050506">
+<link rel="apple-touch-icon" href="icone-ios.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="verre.css">
+<link rel="stylesheet" href="style.css">
+<title>Ardoise</title>
+</head>
+<body>
+<div class="world" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <svg class="mark-bg" viewBox="0 0 200 200"><use href="#i-L"/></svg><div class="grain"></div></div>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-L" viewBox="0 0 200 200"><path style="fill:currentColor" d="M62,24 Q78,24 94,24 Q94,92 94,140 Q122,140 152,140 Q152,157 152,174 Q107,174 107,174 Q84,174 62,174 Q62,99 62,99 Q62,61 62,24 Z"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 20c3-1 5-4 7-8s4-7 7-8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ============================== BIBLIOTHÈQUE ============================== -->
+<section id="biblio" class="ecran">
+  <header class="barre verre">
+    <div class="logo"><svg><use href="#i-logo"/></svg>ARDOISE</div>
+    <div class="espace"></div>
+    <button id="b-nouv-notes" class="btn primaire">＋ Notes</button>
+    <button id="b-nouv-dessin" class="btn primaire">＋ Dessin</button>
+    <button id="b-tablette" class="btn accent">Tablette PC</button>
+    <button id="b-reglages" class="btn icone" title="Réglages">⚙︎</button>
+  </header>
+  <div class="entete"><h1 id="b-titre">Mes carnets</h1><div class="date" id="b-date"></div></div>
+  <div class="filtres">
+    <input id="recherche" type="search" placeholder="Rechercher un carnet, une matière…">
+  </div>
+  <main id="liste"></main>
+</section>
+
+<!-- ============================== ÉDITEUR ============================== -->
+<section id="editeur" class="ecran cache">
+  <header class="barre outils verre">
+    <button id="e-retour" class="btn icone" title="Bibliothèque">‹</button>
+    <span id="e-titre" class="titre"></span>
+    <span id="e-etat" class="etat"></span>
+    <div class="espace"></div>
+    <div id="e-outils" class="groupe"></div>
+    <button id="e-couleur" class="pastille" title="Couleur"></button>
+    <button id="e-taille" class="btn icone" title="Taille et opacité"><span id="e-taille-pt" class="pt"></span></button>
+    <div class="sep"></div>
+    <button id="e-annuler" class="btn icone" title="Annuler (tap 2 doigts)">↶</button>
+    <button id="e-refaire" class="btn icone" title="Refaire (tap 3 doigts)">↷</button>
+    <div class="sep"></div>
+    <button id="e-calques" class="btn icone" title="Calques">▤</button>
+    <button id="e-plus" class="btn icone" title="Plus">⋯</button>
+  </header>
+  <div id="scene">
+    <div id="page"></div>
+  </div>
+  <footer id="e-pages" class="pages verre">
+    <button id="p-prec" class="btn icone">‹</button>
+    <span id="p-num"></span>
+    <button id="p-suiv" class="btn icone">›</button>
+    <button id="p-ajout" class="btn">＋ page</button>
+  </footer>
+
+  <!-- popovers -->
+  <div id="pop-couleur" class="pop verre cache">
+    <div id="nuancier" class="nuancier"></div>
+    <div class="ligne"><label>Autre</label><input id="c-perso" type="color"></div>
+    <div class="ligne"><label>Récentes</label><div id="recentes" class="nuancier petit"></div></div>
+  </div>
+  <div id="pop-taille" class="pop verre cache">
+    <div class="ligne"><label>Taille</label><input id="t-taille" type="range" min="1" max="120" step="0.5"><span id="t-taille-v"></span></div>
+    <div class="ligne"><label>Opacité</label><input id="t-opac" type="range" min="5" max="100"><span id="t-opac-v"></span></div>
+    <div class="ligne"><label>Lissage</label><input id="t-lisse" type="range" min="0" max="90"><span id="t-lisse-v"></span></div>
+  </div>
+  <div id="pop-calques" class="pop droite verre cache">
+    <div class="ligne"><b>Calques</b><div class="espace"></div>
+      <button id="c-ajout" class="btn petit">＋</button>
+      <button id="c-haut" class="btn petit">▲</button>
+      <button id="c-bas" class="btn petit">▼</button>
+      <button id="c-suppr" class="btn petit danger">🗑</button>
+    </div>
+    <div id="c-liste"></div>
+    <div class="ligne"><label>Opacité</label><input id="c-opac" type="range" min="0" max="100"></div>
+    <div class="ligne"><label>Fusion</label><select id="c-fusion"></select></div>
+    <div class="ligne"><label for="c-verrou">Verrouiller la transparence</label><input id="c-verrou" type="checkbox"></div>
+  </div>
+  <div id="pop-plus" class="pop droite verre cache">
+    <button data-act="renommer" class="btn large">Renommer / classeur…</button>
+    <div class="ligne papier"><label>Papier</label>
+      <select id="m-papier">
+        <option value="seyes">Seyès (grands carreaux)</option>
+        <option value="carreaux">Petits carreaux 5 mm</option>
+        <option value="lignes">Lignes</option>
+        <option value="points">Points</option>
+        <option value="blanc">Blanc</option>
+      </select>
+    </div>
+    <div class="ligne fondc"><label>Fond</label><input id="m-fond" type="color"></div>
+    <label class="ligne"><input id="m-doigt" type="checkbox"> Dessiner au doigt</label>
+    <button data-act="ajuster" class="btn large">Recentrer la vue</button>
+    <button data-act="export" class="btn large">Exporter vers le PC (PNG + PDF)</button>
+    <button data-act="telecharger" class="btn large">Enregistrer l'image sur l'iPad</button>
+    <button data-act="suppr-page" class="btn large danger">Supprimer cette page</button>
+    <button data-act="effacer" class="btn large danger">Effacer le calque</button>
+  </div>
+</section>
+
+<!-- ============================== TABLETTE ============================== -->
+<section id="tablette" class="ecran cache">
+  <div id="t-zone">
+    <div id="t-surface">
+      <img id="t-apercu" alt="">
+      <div id="t-curseur"></div>
+      <div id="t-message">Connexion au PC…</div>
+    </div>
+  </div>
+  <nav id="t-barre" class="verre"></nav>
+</section>
+
+<!-- ============================== FENÊTRES ============================== -->
+<div id="modale" class="modale cache">
+  <form id="m-form" class="boite verre">
+    <h2 id="m-titre"></h2>
+    <div id="m-champs"></div>
+    <div class="ligne fin">
+      <button type="button" id="m-annuler" class="btn">Annuler</button>
+      <button type="submit" class="btn primaire">OK</button>
+    </div>
+  </form>
+</div>
+<div id="toast" class="verre"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

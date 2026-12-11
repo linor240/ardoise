@@ -1,0 +1,52 @@
+/* Thème « verre liquide », repris du Hub : fond noir vivant + plaques de verre dépoli.
+   Partagé par l'appli PC (pc.html) et l'appli iPad (index.html). */
+:root {
+  --bg: #050506;
+  --panel: rgba(255,255,255,.055); --panel2: rgba(255,255,255,.075);
+  --line: rgba(255,255,255,.075); --line2: rgba(255,255,255,.13);
+  --txt: #f4f5f7; --mut: rgba(244,245,247,.6); --dim: rgba(244,245,247,.36);
+  --up: #8ff0b4; --down: #ff7a7a; --warn: #ffc46b;
+  --radius: 22px;
+  --font: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", -apple-system, "SF Pro Display", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+  --glass-bg: linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.045) 45%, rgba(255,255,255,.03));
+  --glass-sh: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 1px rgba(255,255,255,.04), 0 18px 50px -14px rgba(0,0,0,.7);
+}
+html { background: #030304; }
+body { background: transparent; color: var(--txt); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+/* --- fond vivant --- */
+.world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 90% at 20% 0%, #15161a 0%, #060607 55%, #020203 100%); }
+.orb { position: absolute; border-radius: 50%; filter: blur(60px); mix-blend-mode: screen;
+  animation: drift 26s ease-in-out infinite alternate; will-change: transform; }
+.orb.a { width: 55vmax; aspect-ratio: 1; left: -12vmax; top: -22vmax; background: radial-gradient(circle, #fff 0%, #aab4c8 28%, transparent 66%); opacity: .5; }
+.orb.b { width: 44vmax; aspect-ratio: 1; right: -12vmax; top: 12vh; background: radial-gradient(circle, #d7e0ff 0%, #6b7cff 30%, transparent 68%); opacity: .38; animation-duration: 31s; animation-delay: -8s; }
+.orb.c { width: 58vmax; aspect-ratio: 1; left: 22vw; bottom: -42vmax; background: radial-gradient(circle, #fff 0%, #b48cff 26%, transparent 64%); opacity: .28; animation-duration: 37s; animation-delay: -15s; }
+@keyframes drift { 0% { transform: translate(0,0) scale(1) } 50% { transform: translate(6%,8%) scale(1.12) } 100% { transform: translate(-5%,3%) scale(.94) } }
+.mark-bg { position: absolute; inset: 0; margin: auto; width: 70vmin; height: 70vmin; opacity: .06; color: #fff;
+  animation: floatL 18s ease-in-out infinite alternate; }
+@keyframes floatL { to { transform: translate(-3%,-4%) rotate(-3deg) } }
+.grain { position: absolute; inset: 0; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* --- verre --- */
+.verre { position: relative; background: var(--glass-bg); border: 0; box-shadow: var(--glass-sh);
+  -webkit-backdrop-filter: blur(26px) saturate(165%); backdrop-filter: blur(26px) saturate(165%); }
+/* bord lumineux, plus clair en haut à gauche */
+.verre::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255,255,255,.5), rgba(255,255,255,.07) 30%, rgba(255,255,255,.03) 62%, rgba(255,255,255,.24));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* --- éléments communs --- */
+.ch { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+.st::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: middle; background: var(--dim); }
+.st.ok::before { background: var(--up); box-shadow: 0 0 8px var(--up); }
+.st.warn::before { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+.st.bad::before { background: var(--down); box-shadow: 0 0 8px var(--down); }
+svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Animations de fond coupées sur tablette (batterie) et si Windows les coupe — le fond reste beau, figé. */
+@media (max-width: 1400px) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .orb, .mark-bg { animation: none; }
+}
